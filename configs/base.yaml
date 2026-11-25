@@ -1,0 +1,33 @@
+project_name: 'ChurnMonk'
+
+paths:
+  raw_data_dir: 'data/raw'
+  processed_data_dir: 'data/processed'
+  synthetic_data_dir: 'data/synthetic'
+  external_data_dir: 'data/external'
+  artifacts_dir: 'artifacts'
+  knowledge_base_dir: 'knowledge_base'
+  duckdb_path: 'data/processed/churnmonk.duckdb'
+
+compute:
+  # Tuned for safe local execution on an 8-16 GB Windows laptop
+  duckdb_memory_limit: '4GB'
+  duckdb_threads: 4
+  random_seed: 42
+
+modeling:
+  prediction_horizon_days: 30
+  dev_sample_subscribers: 100000
+
+economics:
+  # Music streaming baseline assumptions (all user-configurable in Optimizer UI)
+  currency: 'NTD'
+  gross_margin: 0.30
+  clv_horizon_months: 12
+  monthly_discount_rate: 0.01
+
+genai:
+  provider: 'gemini'
+  model_name: 'gemini-2.5-flash'
+  temperature: 0.1
+  max_tokens: 1024

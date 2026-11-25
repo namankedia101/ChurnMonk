@@ -1,0 +1,43 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Secrets & local environment
+.env
+.env.local
+kaggle.json
+
+# Data files (KKBox license prohibits redistribution; keep repo lightweight)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+!data/external/.gitkeep
+*.csv
+*.7z
+*.zip
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# Model artifacts, MLflow, vector stores, logs
+artifacts/*
+!artifacts/.gitkeep
+mlruns/
+mlartifacts/
+*.log
+
+# Notebooks & OS clutter
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.vscode/
