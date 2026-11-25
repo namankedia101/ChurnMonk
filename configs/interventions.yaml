@@ -1,0 +1,86 @@
+# ChurnMonk Module D — Retention Intervention Catalog
+# Costs are in base currency (NTD) and fully overridable in the Profitability Optimizer UI.
+# Conditional discount cost is incurred ONLY when a targeted subscriber renews.
+
+default_budget: 50000.0
+
+interventions:
+  - code: 'payment_recovery'
+    name: 'Payment Recovery Outreach'
+    channel: 'SMS / Billing Alert'
+    uplift_archetype: 'billing_recovery'
+    uplift_multiplier: 1.00
+    fixed_cost: 3.0
+    conditional_discount_rate: 0.00
+    default_capacity: 2500
+    description: 'Automated card-update reminder and one-click renewal link for payment friction or manual-renew users.'
+
+  - code: 'personalized_discovery'
+    name: 'Personalized Content Discovery'
+    channel: 'In-App / Push Curated Playlist'
+    uplift_archetype: 'engagement_nudge'
+    uplift_multiplier: 1.00
+    fixed_cost: 1.5
+    conditional_discount_rate: 0.00
+    default_capacity: 4000
+    description: 'Tailored playlist and artist recommendations targeting declining listening velocity or narrow discovery.'
+
+  - code: 'reengagement_notification'
+    name: 'Re-Engagement Notification'
+    channel: 'Push / Email'
+    uplift_archetype: 'engagement_nudge'
+    uplift_multiplier: 0.65
+    fixed_cost: 0.4
+    conditional_discount_rate: 0.00
+    default_capacity: 6000
+    description: 'Low-cost automated behavioral nudge reminding active-but-slipping users of saved tracks.'
+
+  - code: 'automated_reactivation'
+    name: 'Automated Reactivation Campaign'
+    channel: 'Multi-Touch Email'
+    uplift_archetype: 'engagement_nudge'
+    uplift_multiplier: 0.85
+    fixed_cost: 1.2
+    conditional_discount_rate: 0.00
+    default_capacity: 3000
+    description: 'Automated win-back sequence tailored to dormant or recently inactive subscribers.'
+
+  - code: 'subscription_downgrade'
+    name: 'Subscription Downgrade Offer'
+    channel: 'In-App / Email Plan Switch'
+    uplift_archetype: 'price_incentive'
+    uplift_multiplier: 0.82
+    fixed_cost: 1.5
+    conditional_discount_rate: 0.08
+    default_capacity: 2000
+    description: 'Lower-tier plan option for price-sensitive higher-MRR subscribers to preserve recurring relationship.'
+
+  - code: 'targeted_discount'
+    name: 'Targeted 12% Renewal Discount'
+    channel: 'Email / Promo Code'
+    uplift_archetype: 'price_incentive'
+    uplift_multiplier: 1.00
+    fixed_cost: 2.0
+    conditional_discount_rate: 0.12
+    default_capacity: 2000
+    description: 'Single-cycle promotional discount reserved strictly for positively persuadable at-risk subscribers.'
+
+  - code: 'special_retention_offer'
+    name: 'VIP Special Retention Offer'
+    channel: 'Concierge / Priority Offer'
+    uplift_archetype: 'price_incentive'
+    uplift_multiplier: 1.25
+    fixed_cost: 6.0
+    conditional_discount_rate: 0.18
+    default_capacity: 600
+    description: 'High-touch retention package (bonus perk + 18% renewal credit) reserved for high-CLV persuadables.'
+
+  - code: 'no_intervention'
+    name: 'No Intervention (Holdout / Do Not Disturb)'
+    channel: 'None'
+    uplift_archetype: 'control'
+    uplift_multiplier: 0.00
+    fixed_cost: 0.0
+    conditional_discount_rate: 0.00
+    default_capacity: 9999999
+    description: 'Optimal default for Sure Things, Lost Causes, Sleeping Dogs, and negative-ROI cases.'
