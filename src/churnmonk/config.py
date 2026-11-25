@@ -66,7 +66,7 @@ class EconomicsConfig(BaseModel):
 class GenAIConfig(BaseModel):
     """Provider-agnostic LLM configuration."""
 
-    provider: Literal["gemini", "openai", "groq", "ollama"] = "gemini"
+    provider: Literal["gemini", "openai", "groq", "ollama", "mock"] = "gemini"
     model_name: str = "gemini-2.5-flash"
     temperature: float = Field(default=0.1, ge=0.0, le=1.0)
     max_tokens: int = Field(default=1024, ge=64, le=8192)
@@ -83,7 +83,7 @@ class EnvSettings(BaseSettings):
 
     churnmonk_env: Literal["dev", "test", "prod"] = "dev"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
-    llm_provider: Literal["gemini", "openai", "groq", "ollama"] | None = None
+    llm_provider: Literal["gemini", "openai", "groq", "ollama", "mock"] | None = None
     gemini_api_key: SecretStr | None = None
     openai_api_key: SecretStr | None = None
     groq_api_key: SecretStr | None = None

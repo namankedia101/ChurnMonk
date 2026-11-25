@@ -84,7 +84,8 @@ def find_optimal_f1_threshold(y_true: np.ndarray, y_prob: np.ndarray) -> float:
     if len(thresholds) == 0:
         return 0.5
     denom = precisions[:-1] + recalls[:-1]
-    f1s = np.where(denom > 0, 2.0 * precisions[:-1] * recalls[:-1] / denom, 0.0)
+    numer = 2.0 * precisions[:-1] * recalls[:-1]
+    f1s = np.divide(numer, denom, out=np.zeros_like(denom), where=denom > 0)
     best_idx = int(np.argmax(f1s))
     return round(float(thresholds[best_idx]), 4)
 
