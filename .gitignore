@@ -22,6 +22,8 @@ data/processed/*
 !data/processed/.gitkeep
 data/external/*
 !data/external/.gitkeep
+data/synthetic/*
+!data/synthetic/.gitkeep
 *.csv
 *.7z
 *.zip
@@ -41,3 +43,4 @@ mlartifacts/
 .DS_Store
 Thumbs.db
 .vscode/
+
