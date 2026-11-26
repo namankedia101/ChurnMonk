@@ -1,0 +1,60 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: churnmonk-api
+    ports:
+      - '8000:8000'
+    environment:
+      - CHURNMONK_ENV=prod
+      - LOG_LEVEL=INFO
+      - LLM_PROVIDER=${LLM_PROVIDER:-mock}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - CHURNMONK_DEMO_SUBSCRIBERS=5000
+      - CHURNMONK_DEMO_BUDGET=25000
+    volumes:
+      - churnmonk_processed:/app/data/processed
+      - churnmonk_artifacts:/app/artifacts
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: churnmonk-ui
+    command:
+      [
+        'streamlit',
+        'run',
+        'app/streamlit_app.py',
+        '--server.port=8501',
+        '--server.address=0.0.0.0',
+        '--server.headless=true',
+      ]
+    ports:
+      - '8501:8501'
+    environment:
+      - CHURNMONK_API_URL=http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  churnmonk_processed:
+  churnmonk_artifacts:

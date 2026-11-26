@@ -1,0 +1,59 @@
+name: ChurnMonk CI
+
+on:
+  push:
+    branches: ['main', 'feat/*']
+  pull_request:
+    branches: ['main']
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install ChurnMonk and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,ml,causal,app]"
+
+      - name: Security & data hygiene audit (no secrets or raw datasets tracked)
+        run: |
+          python -c "
+          import subprocess, sys
+          tracked = subprocess.check_output(['git', 'ls-files'], text=True).splitlines()
+          forbidden = [
+              f for f in tracked
+              if f == '.env'
+              or f.endswith(('.csv', '.parquet', '.duckdb', '.7z', '.joblib'))
+              or f.startswith('data/raw/') and not f.endswith('.gitkeep')
+          ]
+          if forbidden:
+              print('Forbidden tracked files detected:', forbidden)
+              sys.exit(1)
+          print('Git hygiene audit passed: zero secrets or raw data files tracked.')
+          "
+
+      - name: Run Ruff linter
+        run: ruff check src app scripts tests
+
+      - name: Bootstrap license-safe synthetic demo pipeline
+        run: |
+          python scripts/run_all.py \
+            --source synthetic \
+            --subscribers 3000 \
+            --budget 15000 \
+            --no-mlflow \
+            --genai-provider mock
+
+      - name: Run full Pytest suite (unit, leakage, MILP, GenAI, API, UI client)
+        run: pytest -v

@@ -1,0 +1,30 @@
+# Local virtualenvs, git history, and caches
+.git/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.vscode/
+
+# Never bake local secrets or raw/licensed KKBox data into Docker images
+.env
+.env.local
+kaggle.json
+data/raw/*
+data/processed/*
+data/synthetic/*
+data/external/*
+artifacts/*
+mlruns/
+mlartifacts/
+*.csv
+*.7z
+*.zip
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.log
+notebooks/
