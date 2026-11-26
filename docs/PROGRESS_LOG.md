@@ -3,27 +3,25 @@
 ## Phase Status Overview
 
 - [x] **Phase 0:** Product Definition, Architecture & Repo Bootstrap
-- [ ] **Phase 1:** KKBox Data Acquisition, Profiling & Data Dictionary
-- [ ] **Phase 2:** Data Engineering & Customer Analytics
-- [ ] **Phase 3:** Leak-Free Churn Prediction Engine
-- [ ] **Phase 4:** CLV & Revenue Intelligence
-- [ ] **Phase 5:** Causal Inference & Uplift Modeling (Labeled Synthetic RCT)
-- [ ] **Phase 6:** Retention Budget & Profitability Optimizer
-- [ ] **Phase 7:** GenAI Layer (Briefs, RAG, Safe Analyst Copilot)
-- [ ] **Phase 8:** FastAPI Backend & Streamlit BI Application
-- [ ] **Phase 9:** Productionization (Docker, CI, Drift Monitoring, Synthetic Demo)
-- [ ] **Phase 10:** Portfolio Polish & Commercial Case Study
+- [x] **Phase 1:** Data Profiling, KKBox-Schema Synthetic Generator, Canonical Parquet Ingestion & Data Dictionary
+- [x] **Phase 2:** Data Engineering & Customer Analytics (6 DuckDB/Parquet Marts)
+- [x] **Phase 3:** Leakage-Free Feature Store & Calibrated 4-Model Churn Prediction Engine (SHAP + MLflow)
+- [x] **Phase 4:** Forward CLV, Contribution at Risk & Sensitivity Analysis
+- [x] **Phase 5:** Causal Inference & Uplift Modeling (Labeled 4-Arm Synthetic RCT, S/T/X-Learners, Qini/AUUC)
+- [x] **Phase 6:** Retention Intervention Catalog & PuLP MILP Profitability Optimizer
+- [x] **Phase 7:** Grounded GenAI Layer (Pluggable LLM Client, RAG Playbooks, Pydantic Briefs, Safe Read-Only Copilot & Eval Harness)
+- [x] **Phase 8:** FastAPI Backend, Decision Audit Logs & 6-Screen Streamlit BI Application
+- [x] **Phase 9:** Productionization (PSI/KS Drift Monitoring, One-Command Orchestrator, Docker Compose & GitHub Actions CI)
+- [ ] **Phase 10:** Portfolio Polish, Architecture Visual, Case Study & Interview Defense Pack
 
 ---
 
-## Session Log
+## Key Verified Benchmarks (20,000-Subscriber KKBox-Schema Synthetic Dev Lake)
 
-### 2026-11-25 — Phase 0 Complete (Milestones 0.1 & 0.2)
-
-- **Completed:**
-  - Defined Project Charter, PRD, KPI mathematical formulas, system architecture, feasibility/leakage assessment, and phased exit criteria.
-  - Bootstrapped `E:\ChurnMonk` repository with `src/churnmonk/` package structure, `pyproject.toml`, `.gitignore`, `.env.example`, `configs/base.yaml`, typed `config.py`, and `logging_config.py`.
-  - Verified hardware environment: Windows, Python 3.12.3, CPU-only i5 8th Gen, 11.9 GB RAM, 77.78 GB free on `E:`.
-  - Validated installation: `pytest` (6/6 passed) and `ruff check src tests` (0 errors).
-  - Populated Phase 0 documentation (`PROJECT_CHARTER.md`, `PRD.md`, `SYSTEM_ARCHITECTURE.md`, `DECISION_LOG.md`, `PROGRESS_LOG.md`) and removed heavy PyTorch dependency from `[genai]` extra.
-- **Next Milestone:** Phase 1.1 — Acquire KKBox dataset files, verify disk footprint & licensing, and run out-of-core DuckDB schema/quality profiling.
+- **Feature Store:** 44 point-in-time features built in `1.65s` with `0` temporal leakage violations.
+- **Churn Champion (Module B):** `logistic_regression` (out-of-time `PR-AUC = 0.2726`, `ROC-AUC = 0.7440`, `Lift@10% = 3.38x`, monotonic tier calibration).
+- **CLV & Revenue at Risk (Module C):** `5.62M NTD` forward expected CLV (`12m`, `30%` margin); `362,345 NTD` contribution profit at risk (strictly excluding `23.46M NTD` sunk historical billing).
+- **Uplift Champion (Module E — Simulated RCT):** `x_learner` (`Qini = 0.00961`, `AUUC = 0.01553`), isolating `4,836` Persuadables and `270` Sleeping Dogs.
+- **MILP Profitability Optimizer (Modules D & F, `50,000 NTD` budget):** `90,738 NTD` expected net incremental profit (`286.3%` ROI, `31,694 NTD` spent), delivering **`+79,105 NTD`** higher profit than Risk-Only Blanket Discounting (`11,633 NTD`) while leaving `6,250` subscribers untouched.
+- **GenAI Evaluation (Module G):** `100%` RAG retrieval, `100%` citation groundedness, `100%` Pydantic brief schema validity, `100%` Copilot intent accuracy, and `100%` destructive-SQL block rate.
+- **Monitoring & QA (Phase 9):** `37/37` automated Pytest tests passing; PSI/KS drift checks active (`Prediction PSI = 0.0453` Stable; `latest_mrr` Moderate survivorship shift flagged); Docker Compose + GitHub Actions CI configured.
