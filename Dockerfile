@@ -23,7 +23,7 @@ COPY scripts/ ./scripts/
 
 # Install ChurnMonk package with ML, Causal/MILP, and API/UI dependencies
 RUN pip install --upgrade pip \
-    && pip install --no-cache-dir ".[ml,causal,app]"
+    && pip install --no-cache-dir -e ".[ml,causal,app]"
 
 # Create non-root runtime user and writable directories for synthetic demo artifacts
 RUN useradd --create-home --shell /bin/bash churnmonk \

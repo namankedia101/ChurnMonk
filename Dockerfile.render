@@ -20,7 +20,7 @@ COPY knowledge_base/ ./knowledge_base/
 COPY scripts/ ./scripts/
 
 RUN pip install --upgrade pip \
-    && pip install --no-cache-dir ".[ml,causal,app]"
+    && pip install --no-cache-dir -e ".[ml,causal,app]"
 
 RUN useradd --create-home --shell /bin/bash churnmonk \
     && mkdir -p /app/data/raw /app/data/processed /app/data/synthetic /app/data/external /app/artifacts \
