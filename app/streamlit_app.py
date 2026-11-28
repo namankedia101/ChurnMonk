@@ -12,6 +12,7 @@ Screens:
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -46,7 +47,13 @@ SCREENS: tuple[str, ...] = (
 
 @st.cache_resource
 def get_api_client() -> ChurnMonkAPIClient:
-    return ChurnMonkAPIClient()
+    api_url = None
+    try:
+        api_url = st.secrets.get("CHURNMONK_API_URL")
+    except Exception:
+        api_url = None
+    resolved = str(api_url or os.getenv("CHURNMONK_API_URL", "http://127.0.0.1:8000"))
+    return ChurnMonkAPIClient(base_url=resolved, timeout=90.0)
 
 
 @st.cache_data(ttl=60, show_spinner=False)

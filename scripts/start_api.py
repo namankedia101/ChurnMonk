@@ -60,7 +60,7 @@ def main() -> None:
     ensure_demo_artifacts()
 
     host = os.getenv("CHURNMONK_API_HOST", "0.0.0.0")
-    port = int(os.getenv("CHURNMONK_API_PORT", "8000"))
+    port = int(os.getenv("PORT") or os.getenv("CHURNMONK_API_PORT", "8000"))
     logger.info("Starting ChurnMonk FastAPI server on %s:%s", host, port)
     uvicorn.run("churnmonk.api.main:app", host=host, port=port)
 

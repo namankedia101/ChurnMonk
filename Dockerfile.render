@@ -1,0 +1,41 @@
+# Lightweight Render Free deployment image (pre-bakes synthetic demo artifacts)
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    CHURNMONK_ENV=prod \
+    LLM_PROVIDER=mock
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY pyproject.toml README.md ./
+COPY src/ ./src/
+COPY configs/ ./configs/
+COPY knowledge_base/ ./knowledge_base/
+COPY scripts/ ./scripts/
+
+RUN pip install --upgrade pip \
+    && pip install --no-cache-dir ".[ml,causal,app]"
+
+RUN useradd --create-home --shell /bin/bash churnmonk \
+    && mkdir -p /app/data/raw /app/data/processed /app/data/synthetic /app/data/external /app/artifacts \
+    && chown -R churnmonk:churnmonk /app
+
+USER churnmonk
+
+# Pre-bake license-safe 2,500-subscriber synthetic demo so cold starts wake fast on 512 MB RAM
+RUN python scripts/run_all.py \
+    --source synthetic \
+    --subscribers 2500 \
+    --budget 15000 \
+    --no-mlflow \
+    --genai-provider mock
+
+EXPOSE 10000
+
+CMD ["python", "scripts/start_api.py"]
