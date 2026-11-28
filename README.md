@@ -1,5 +1,5 @@
-https://churnmonk.streamlit.app/
 # ChurnMonk
+**[Live Demo](https://churnmonk.streamlit.app)**
 
 **End-to-End Subscription Retention & Profitability Intelligence Platform**
 
